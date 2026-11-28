@@ -1,0 +1,110 @@
+[
+  {
+    "page": 7,
+    "source": "embedded-text",
+    "text_path": "ragu_docs/pages/page-0007.md",
+    "image_path": null,
+    "character_count": 824,
+    "formula_candidate_count": 7,
+    "needs_review": true,
+    "review_reasons": [
+      "formula candidates require verification"
+    ]
+  },
+  {
+    "page": 12,
+    "source": "embedded-text",
+    "text_path": "ragu_docs/pages/page-0012.md",
+    "image_path": null,
+    "character_count": 1056,
+    "formula_candidate_count": 1,
+    "needs_review": true,
+    "review_reasons": [
+      "formula candidates require verification"
+    ]
+  },
+  {
+    "page": 13,
+    "source": "embedded-text",
+    "text_path": "ragu_docs/pages/page-0013.md",
+    "image_path": null,
+    "character_count": 1354,
+    "formula_candidate_count": 1,
+    "needs_review": true,
+    "review_reasons": [
+      "formula candidates require verification"
+    ]
+  },
+  {
+    "page": 23,
+    "source": "embedded-text",
+    "text_path": "ragu_docs/pages/page-0023.md",
+    "image_path": null,
+    "character_count": 1643,
+    "formula_candidate_count": 1,
+    "needs_review": true,
+    "review_reasons": [
+      "formula candidates require verification"
+    ]
+  },
+  {
+    "page": 57,
+    "source": "embedded-text",
+    "text_path": "ragu_docs/pages/page-0057.md",
+    "image_path": null,
+    "character_count": 1937,
+    "formula_candidate_count": 1,
+    "needs_review": true,
+    "review_reasons": [
+      "formula candidates require verification"
+    ]
+  },
+  {
+    "page": 66,
+    "source": "embedded-text",
+    "text_path": "ragu_docs/pages/page-0066.md",
+    "image_path": null,
+    "character_count": 1258,
+    "formula_candidate_count": 1,
+    "needs_review": true,
+    "review_reasons": [
+      "formula candidates require verification"
+    ]
+  },
+  {
+    "page": 67,
+    "source": "embedded-text",
+    "text_path": "ragu_docs/pages/page-0067.md",
+    "image_path": null,
+    "character_count": 2229,
+    "formula_candidate_count": 1,
+    "needs_review": true,
+    "review_reasons": [
+      "formula candidates require verification"
+    ]
+  },
+  {
+    "page": 210,
+    "source": "embedded-text",
+    "text_path": "ragu_docs/pages/page-0210.md",
+    "image_path": null,
+    "character_count": 1641,
+    "formula_candidate_count": 1,
+    "needs_review": true,
+    "review_reasons": [
+      "formula candidates require verification"
+    ]
+  },
+  {
+    "page": 345,
+    "source": "embedded-text",
+    "text_path": "ragu_docs/pages/page-0345.md",
+    "image_path": null,
+    "character_count": 1447,
+    "formula_candidate_count": 2,
+    "needs_review": true,
+    "review_reasons": [
+      "formula candidates require verification"
+    ]
+  }
+]

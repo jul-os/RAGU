@@ -1,7 +1,8 @@
 # Python dependencies for RAGU and the PDF preprocessing tools.
-# The PDF OCR CLI additionally needs system packages:
-#   Debian/Ubuntu: poppler-utils tesseract-ocr tesseract-ocr-rus
-#   Fedora: poppler-utils tesseract tesseract-langpack-rus
+# The PDF CLI additionally needs Poppler:
+#   Debian/Ubuntu: poppler-utils
+#   Fedora: poppler-utils
+# OCR and vision inference are provided by Ollama.
 
 # Build dependencies
 setuptools>=77
@@ -30,6 +31,7 @@ pymorphy3>=2.0.6,<3
 graspologic-native>=1.2.5,<2
 scikit-learn>=1.7.2,<2
 requests>=2.33.1,<3
+Pillow>=10.0,<13
 neo4j>=5.26.0,<7
 
 # Local embedders and semantic chunkers
