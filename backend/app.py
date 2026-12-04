@@ -14,7 +14,10 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+
+from ragu.common.logger import logger
 
 from ragu import (
     BuilderArguments,
@@ -35,6 +38,14 @@ from ragu.storage.vdb_storage_adapters.qdrant_vdb import QdrantVectorDBStorage
 
 
 app = FastAPI(title="RAGU Optimization Textbooks API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 class AskRequest(BaseModel):
@@ -203,7 +214,7 @@ async def _init_graph() -> None:
             LocalParams(top_k=3, use_summary=False, use_chunks=True),
             NaiveSearchParams(top_k=2),
         ],
-        allow_partial_failures=False,
+        allow_partial_failures=True,
         max_context_length=Settings.llm_context_token_limit,
         tokenizer_backend="tiktoken",
         tokenizer_model="gpt-4o",
@@ -270,10 +281,11 @@ async def ask(req: AskRequest):
                 query,
                 params=MixQueryParams(ensemble_responses=False),
             ),
-            timeout=15,
+            timeout=60,
         )
         return AskResponse(answer=response.response, sources=[])
     except asyncio.TimeoutError:
         raise HTTPException(status_code=504, detail="Превышено время ожидания. Попробуйте переформулировать вопрос.")
     except Exception as exc:
+        logger.exception("Ошибка при обработке запроса /api/v1/ask: {}", exc)
         raise HTTPException(status_code=500, detail=str(exc))

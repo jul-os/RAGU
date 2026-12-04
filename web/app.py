@@ -289,6 +289,17 @@ def _process_query(query: str, session_id: str, session: dict[str, Any]) -> None
                 result = _ask_ragu(query, session_id)
                 answer = result["answer"]
                 sources = result.get("sources", [])
+            except requests.HTTPError as error:
+                # API вернул не-2xx (например, 500) — пытаемся дочитать detail из тела
+                try:
+                    detail = error.response.json().get("detail", "")
+                    if detail:
+                        answer = f"Ошибка сервиса: {detail}"
+                    else:
+                        answer = f"Ошибка сервиса (HTTP {error.response.status_code}). Попробуйте позже."
+                except Exception:
+                    answer = f"Ошибка сервиса (HTTP {error.response.status_code}). Попробуйте позже."
+                sources = []
             except requests.Timeout:
                 answer = "Превышено время ожидания. Попробуйте переформулировать вопрос."
                 sources = []
