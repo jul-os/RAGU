@@ -1,5 +1,44 @@
 services:
   - type: web
+    name: optimum-ragu-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: RAGU_LANGUAGE
+        value: russian
+      - key: RAGU_LLM_CTX_LIMIT
+        value: "8000"
+      - key: RAGU_EMBED_LIMIT
+        value: "8192"
+      - key: QDRANT_URL
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL_NAME
+        sync: false
+      - key: LLM_MAX_RPM
+        value: "10"
+      - key: EMBEDDER_BASE_URL
+        sync: false
+      - key: EMBEDDER_API_KEY
+        sync: false
+      - key: EMBEDDER_MODEL_NAME
+        sync: false
+      - key: EMBEDDER_DIM
+        value: "768"
+      - key: TOKENIZER_LLM_NAME
+        value: "gpt-4o"
+      - key: TOKENIZER_EMBEDDER_NAME
+        value: "gpt-4o"
+
+  - type: web
     name: optimum-ragu-web
     runtime: python
     plan: free
@@ -8,6 +47,6 @@ services:
     healthCheckPath: /_stcore/health
     envVars:
       - key: DEMO_MODE
-        value: "true"
+        value: "false"
       - key: RAGU_API_URL
-        value: ""
+        sync: false  # укажите https://optimum-ragu-api.onrender.com
