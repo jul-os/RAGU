@@ -1,4 +1,5 @@
 import asyncio
+import traceback
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
 from textwrap import dedent
@@ -166,6 +167,7 @@ class MixSearchEngine(BaseEngine[MixQueryParams, MixSearchRetrieve]):
         except Exception as error:
             if not self.allow_partial_failures:
                 raise
+            traceback.print_exc()
             logger.exception(
                 "MixSearchEngine child engine {} batch failed: {}",
                 type(engine).__name__, error,
@@ -199,6 +201,7 @@ class MixSearchEngine(BaseEngine[MixQueryParams, MixSearchRetrieve]):
                 if per_engine[engine_idx][query_idx] is not None
             ]
             if not entries:
+                traceback.print_exc()
                 raise RuntimeError("MixSearchEngine could not retrieve context from any child engine")
             per_query.append(entries)
         return per_query

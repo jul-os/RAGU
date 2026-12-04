@@ -290,5 +290,7 @@ async def ask(req: AskRequest):
     except asyncio.TimeoutError:
         raise HTTPException(status_code=504, detail="Превышено время ожидания. Попробуйте переформулировать вопрос.")
     except Exception as exc:
+        import traceback
+        traceback.print_exc()
         logger.exception("Ошибка при обработке запроса /api/v1/ask: {}", exc)
         raise HTTPException(status_code=500, detail=str(exc))
