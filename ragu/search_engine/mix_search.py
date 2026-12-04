@@ -166,9 +166,9 @@ class MixSearchEngine(BaseEngine[MixQueryParams, MixSearchRetrieve]):
         except Exception as error:
             if not self.allow_partial_failures:
                 raise
-            logger.warning(
-                "MixSearchEngine child engine {} batch failed: {}: {}",
-                type(engine).__name__, type(error).__name__, error,
+            logger.exception(
+                "MixSearchEngine child engine {} batch failed: {}",
+                type(engine).__name__, error,
             )
             return [None] * len(queries)
 

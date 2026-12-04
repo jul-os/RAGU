@@ -183,6 +183,9 @@ async def _init_graph() -> None:
                 "api_key": qdrant_api_key,
                 "sparse_type": "bm25",
                 "timeout": 120,
+                # Fixed storage folder so Qdrant collection names stay stable
+                # across restarts (temp dir changes every cold start).
+                "storage_folder": "/opt/render/project/src/index_data",
             },
         ),
         language=Settings.language,
