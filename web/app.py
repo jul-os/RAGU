@@ -21,7 +21,7 @@ st.set_page_config(
 API_URL = os.getenv("RAGU_API_URL", "").strip().rstrip("/")
 DEMO_MODE = os.getenv("DEMO_MODE", "true").strip().lower() in {"1", "true", "yes"}
 MAX_QUERY_CHARACTERS = 1000
-QUERY_TIMEOUT_SECONDS = 15
+QUERY_TIMEOUT_SECONDS = 180
 
 BOOKS = [
     {"title": "Методы оптимизации", "subtitle": "Глава 2", "pages": 361},

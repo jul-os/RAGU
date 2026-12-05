@@ -284,7 +284,7 @@ async def ask(req: AskRequest):
                 query,
                 params=MixQueryParams(ensemble_responses=False),
             ),
-            timeout=60,
+            timeout=120,
         )
         return AskResponse(answer=response.response, sources=[])
     except asyncio.TimeoutError:
