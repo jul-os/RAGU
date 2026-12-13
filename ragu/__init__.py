@@ -30,6 +30,14 @@ from ragu.triplet import (
     RaguLmArtifactExtractor
 )
 
+# Thought-Guidance procedure execution
+from ragu.thought_guidance import (
+    generate_guided_step,
+    generate_open_guidance,
+    run_with_cot_tree,
+    select_cot_words,
+)
+
 
 __all__ = [
     "__version__",
@@ -51,4 +59,8 @@ __all__ = [
     "Settings",
     "SimpleChunker",
     "SmartSemanticChunker",
+    "generate_guided_step",
+    "generate_open_guidance",
+    "run_with_cot_tree",
+    "select_cot_words",
 ]
